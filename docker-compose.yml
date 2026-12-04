@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  chhoto-url-extra-tnas:
+    image: sintan1729/chhoto-url@sha256:f0178ec1b57491dd4ad24bba3db5d990c58aa7d1af5a5fca1680fbb394d63f6e
+    restart: unless-stopped
+    ports:
+      - "35991:4567"
+    environment:
+      - CHHOTO_PASSWORD=ChangeThisStrongPassword
+      - CHHOTO_DB_URL=/data/urls.sqlite
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./app-data:/data
+x-app-meta:
+  web:
+    port: 35991
+    protocol: http
