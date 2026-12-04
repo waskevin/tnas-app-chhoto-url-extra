@@ -6,7 +6,7 @@ services:
     ports:
       - "35991:4567"
     environment:
-      - CHHOTO_PASSWORD=ChangeThisStrongPassword
+      - CHHOTO_PASSWORD=${CHHOTO_PASSWORD:?set_a_strong_chhoto_password_before_start}
       - CHHOTO_DB_URL=/data/urls.sqlite
       - TZ=Asia/Shanghai
     volumes:
