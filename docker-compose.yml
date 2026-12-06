@@ -11,6 +11,10 @@ services:
       - TZ=Asia/Shanghai
     volumes:
       - ./app-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
 x-app-meta:
   web:
     port: 35991
